@@ -4,7 +4,7 @@
  * a summing point so that's 4 modules wide", "each needs a red input selector source"): two M457 4×2 pre-mixers
  * (four modules wide each) and the M457A master, their summing point (two wide): ten modules, one rack.
  *
- * M457.ts and M457A.ts the faces, premix.ts the TAP client (apps/premix → /api/premix). Without the TAP: dim.
+ * M457.ts and M457A.ts the faces, premix.ts the TAP client (PreMix.WBSps.ca/rust → /api/premix). Without the TAP: dim.
  */
 
 import { installKnobDefs, toT, fromT, moveVane, fitVus, type PanelKnob } from '../../src/modules/insert-rack';
