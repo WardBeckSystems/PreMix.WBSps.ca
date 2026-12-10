@@ -279,7 +279,9 @@ fn ensure_out(slot: usize, ch: usize) -> Arc<MxlFlow> {
     let (id, label) = match slot {
         0..=3 => {
             let (m, b) = (MIXERS[slot / 2], ["a", "b"][slot % 2]);
-            (out_id(m, b), format!("{m} {}", b.to_uppercase()))
+            // what it is, not the model: PRE MIX OUT A / B (the second pre-mixer PRE MIX 2 OUT A / B)
+            let n = if slot < 2 { String::new() } else { " 2".into() };
+            (out_id(m, b), format!("PRE MIX{n} OUT {}", b.to_uppercase()))
         }
         _ => {
             let b = ["a", "b"][slot - 4];
