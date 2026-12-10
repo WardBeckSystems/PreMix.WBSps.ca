@@ -1,0 +1,9 @@
+{
+  "views": [
+    {"view": "premix", "minModules": 3, "models": ["M457", "M457A"]}
+  ],
+  "rust": {"crates": ["wbs-premix"]},
+  "api": [
+    {"path": "/api/premix", "keys": ["mixers", "master", "sens_range", "level_range"]}
+  ]
+}
