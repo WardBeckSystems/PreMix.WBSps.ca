@@ -17,6 +17,7 @@ import { maskingTape, tapeStore } from '../../src/modules/masking-tape';
 import type { Panel, PanelItem, PanelKnob } from '../../src/modules/insert-rack';
 import { panelHtml } from '../../src/modules/insert-rack';
 import { racks } from '../../src/audio/engine/racks';
+import { flowOptions } from '../../src/modules/flow-options';
 import { premix, OWN, busName, type Mixer } from './premix';
 
 export const STRIP = 40.64;
@@ -55,10 +56,10 @@ export const m457Panel = (n: number): Panel => ({ w: STRIP, top: 128, bottom: 8,
 /** A red input selector: any MXL flow but the rack's own outputs. */
 /** `empty`: what the screen shows with no source (default "<name> —") */
 export function pick(attrs: string, cur: string, label: string, name: string, empty = `${name} —`): string {
-  const opts = racks.flows.filter((f) => !OWN.includes(f.id))
-    .map((f) => `<option value="${esc(f.id)}"${f.id === cur ? ' selected' : ''} title="${esc(`${f.domain} · ${f.channels} ch`)}">${esc(f.label)} (${f.channels})</option>`).join('');
+  // the flows' options built once, shared by every picker; the picked one alone until it opens (XTM#65)
+  const { attr, opts } = flowOptions('premix', (f) => OWN.includes(f.id), cur);
   const lost = cur && !racks.flows.some((f) => f.id === cur) ? `<option value="${esc(cur)}" selected>${esc(label || cur)}</option>` : '';
-  return `<select class="ir-rx-pick" ${attrs} data-dm-cols="8" data-dm-rows="2" aria-label="${esc(`${name} source`)}"${premix.online ? '' : ' disabled title="Start the Ward-Beck Audio Tap: it does the mixing"'}><option value="">${premix.online ? empty : 'no TAP'}</option>${lost}${opts}</select>`;
+  return `<select class="ir-rx-pick"${attr} ${attrs} data-dm-cols="8" data-dm-rows="2" aria-label="${esc(`${name} source`)}"${premix.online ? '' : ' disabled title="Start the Ward-Beck Audio Tap: it does the mixing"'}><option value="">${premix.online ? empty : 'no TAP'}</option>${lost}${opts}</select>`;
 }
 
 export function m457Html(id: string): string {
