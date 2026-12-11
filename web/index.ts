@@ -10,7 +10,7 @@
 import { patchRack } from '../../src/modules/rack-patch';
 import { installKnobDefs, toT, fromT, moveVane, fitVus, type PanelKnob } from '../../src/modules/insert-rack';
 import { racks } from '../../src/audio/engine/racks';
-import { shownFrames } from '../../src/modules/visible-loop';
+import { shownFrames, drawWhenShown } from '../../src/modules/visible-loop';
 import { premix, MIXERS, busName, setBusName, BUS_NAMES } from './premix';
 import { setDotName } from '../../src/views/xtm/lib/dot-name';
 import { openDotKeyboard } from '../../src/views/xtm/lib/dot-keyboard';
@@ -43,7 +43,7 @@ export class PreMixView {
     installKnobDefs();
     premix.onChange(() => this.render());
     premix.watch(this.el);
-    racks.onChange(() => this.render()); // the flows the selectors offer
+    racks.onChange(drawWhenShown(this.el, () => this.render())); // the flows the selectors offer
     racks.watch(this.el);
     this.render();
     this.el.addEventListener('change', (e) => {
