@@ -7,6 +7,7 @@
  * M457.ts and M457A.ts the faces, premix.ts the TAP client (PreMix.WBSps.ca/rust → /api/premix). Without the TAP: dim.
  */
 
+import { patchRack } from '../../src/modules/rack-patch';
 import { installKnobDefs, toT, fromT, moveVane, fitVus, type PanelKnob } from '../../src/modules/insert-rack';
 import { racks } from '../../src/audio/engine/racks';
 import { shownFrames } from '../../src/modules/visible-loop';
@@ -84,7 +85,8 @@ export class PreMixView {
   private render(): void {
     if (tapeBusy(this.el)) return;
     if (this.dragging) return;
-    this.el.innerHTML = `<div class="wbs-bay ir-bay pm-bay">${MIXERS.map(m457Html).join('')}${m457aHtml()}</div>`;
+    // only the modules that changed are drawn again (src/modules/rack-patch.ts)
+    patchRack(this.el, `<div class="wbs-bay ir-bay pm-bay">${MIXERS.map(m457Html).join('')}${m457aHtml()}</div>`);
     this.el.querySelectorAll<HTMLElement>('[data-pm-bus-name]').forEach((e) => setDotName(e, busName(e.dataset.pmBusName as 'a' | 'b'), 8, 'yellow'));
     fitVus(this.el); // the M466M / M467 VU's size on this two-wide module
     this.stamp = -1;
